@@ -30,6 +30,8 @@
 
 ## دریافت و بازخورد
 
+برای نصب یا ارتقا، فایل APK برای apk و فایل IPK برای opkg در نظر گرفته شده است. روش آفلاین با انتقال یک فایل به `/tmp` و اجرای یک دستور انجام می‌شود. فرمان آنلاین هر بسته همراه همان انتشار در `INSTALL-ONLINE.txt` قرار می‌گیرد. نصب واقعی IPK هنوز تأیید نشده است.
+
 پس از انتشار، فایل نصب، بایگانی سورس و بستهٔ کامل را از بخش Releases همان مخزن بگیرید. در بستهٔ کامل، فهرست SHA256SUMS را با فایل‌های استخراج‌شده بررسی کنید. فایل ناسازگار یا نامعتبر را نصب نکنید. مشکلات عادی را با قالب باگ و موارد امنیتی را مطابق راهنمای امنیت گزارش کنید.
 
 </div>
@@ -61,5 +63,7 @@ Keep your configuration and the previous working package off the router. After u
 - The final package still needs validation of upgrades with existing settings, restart behavior and recovery. Candidate results do not certify the final build.
 
 ### Download and feedback
+
+Use APK for apk or IPK for opkg. Offline installation and upgrades take one command after copying the file to `/tmp`. The release-specific online commands will be in `INSTALL-ONLINE.txt`. IPK installation still needs device validation.
 
 After publication, use this repository’s Releases area for the installer, source archive and complete bundle. Verify extracted files against SHA256SUMS in the complete bundle. Do not install a mismatched or incompatible file. Use the bug form for ordinary problems and follow [private reporting guidance](SECURITY.md) for security issues.

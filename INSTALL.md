@@ -1,166 +1,165 @@
+# نصب و ارتقا · Install & upgrade
+
+[فارسی](#fa) · [English](#english) · [دریافت بسته‌ها / Releases](https://github.com/SARF404/Rangin-Kaman/releases)
+
+<a id="fa"></a>
 <div dir="rtl" lang="fa">
 
-# راهنمای نصب رنگین‌کمان
+**وضعیت انتشار** — هنوز بسته‌ای برای دانلود عمومی منتشر نشده است. نصب APK روی Google WiFi (Gale) بررسی شده است. IPK آزمایشی است و نصب واقعی آن روی OpenWrt 24.10 هنوز تأیید نشده است.
 
-[English guide](#english)
+## نصب آفلاین در یک خط
 
-**بستهٔ این انتشار هنوز در دسترس نیست.** پس از انتشار، فایل APK را از [انتشارهای رسمی پروژه](https://github.com/SARF404/Rangin-Kaman/releases) بگیرید. فایل ZIP سورس جای بستهٔ نصب را نمی‌گیرد.
+۱. پس از انتشار، از قسمت Assets فقط بستهٔ مناسب روترتان را بگیرید. فایل ZIP سورس را انتخاب نکنید. برای ارتقا، ابتدا از تنظیمات پشتیبان بگیرید. نیازی به حذف نسخهٔ قبلی نیست.
 
-## پیش از شروع
+۲. پس از بررسی SHA-256، فایل را بدون تغییر نام با WinSCP یا SCP به <code>/tmp</code> روتر منتقل کنید. فقط یک فایل مطابق الگوی دستور در این پوشه باشد.
 
-این راهنما برای Google WiFi (Gale) با OpenWrt، مدیریت بستهٔ <code>apk</code> و LuCI است. نصب روی Gale بررسی شده است. بررسی مرورگر و VPN هنوز کامل نیست. برچسب <code>noarch</code> سازگاری سخت‌افزار LED سایر دستگاه‌ها را تضمین نمی‌کند. روی سیستم دارای <code>opkg</code> ادامه ندهید.
+۳. با SSH وارد روتر شوید و **فقط یکی از دو دستور زیر** را اجرا کنید. روش نصب و ارتقا یکسان است.
 
-با دسترسی مدیر از طریق SSH وارد روتر شوید. در همهٔ نمونه‌ها <code>ROUTER</code> را با نشانی روتر و <code>PACKAGE.apk</code> را با نام دقیق فایل جایگزین کنید. فضای خالی حافظهٔ موقت و دائمی را بررسی کنید. کنترل هم‌زمان همان LED را در برنامه‌های دیگر غیرفعال کنید.
+**OpenWrt 25.12 و جدیدتر با apk — فایل APK**
 
-<pre dir="ltr"><code>ssh root@ROUTER
-ubus call system board
-command -v apk
-df -h /tmp /overlay
-apk info -e luci-app-router-led-control
-</code></pre>
+<pre dir="ltr"><code>apk add --no-network --allow-untrusted /tmp/luci-app-router-led-control-*.apk</code></pre>
 
-در نصب اول ممکن است دستور آخر چیزی نشان ندهد. پیش از ارتقا، بستهٔ سالم قبلی و یک پشتیبان از تنظیمات را روی رایانه نگه دارید. اگر فایل تنظیمات وجود دارد، دستور زیر را **روی رایانه** در پوشه‌ای تازه اجرا کنید. در صورت وجود، از پوشهٔ <code>/etc/router-led</code> نیز جداگانه پشتیبان بگیرید. این پوشه ممکن است حاوی نسخهٔ اصلی اسکریپت دکمهٔ Reset باشد.
+**OpenWrt 24.10 و نسخه‌های قدیمی‌تر سازگار با opkg — فایل IPK**
+
+<pre dir="ltr"><code>opkg install /tmp/luci-app-router-led-control_*.ipk</code></pre>
+
+سپس در LuCI به <b dir="ltr">Services → Rangin Kaman</b> بروید. اگر منو ظاهر نشد، یک بار از LuCI خارج شوید و دوباره وارد شوید.
+
+## نصب آنلاین در یک خط
+
+بعد از انتشار، فایل متنی <code>INSTALL-ONLINE.txt</code> همان انتشار را باز کنید. فقط خط مربوط به <code>apk</code> یا <code>opkg</code> را در SSH روتر اجرا کنید. دستور، بستهٔ مشخص همان انتشار را از GitHub می‌گیرد، هش آن را بررسی می‌کند و فقط در صورت تطابق، نصب را شروع می‌کند. انتقال دستی لازم نیست.
+
+برای این روش، روتر باید به GitHub دسترسی داشته باشد و <code>curl</code>، گواهی‌های HTTPS و <code>sha256sum</code> در دسترس باشند. برای دریافت وابستگی‌های ناقص، مخازن سازگار و فهرست بسته‌های به‌روز هم لازم‌اند. اگر دانلود یا بررسی هش شکست خورد، از روش آفلاین استفاده کنید.
+
+<details>
+<summary><strong>تشخیص نوع بسته، وابستگی‌ها و دلیل خطاهای نصب</strong></summary>
+
+در نسخه‌های سفارشی و Snapshot، مدیر بستهٔ واقعی را ملاک قرار دهید. اگر هر دو ابزار نصب‌اند، از مدیر اصلی فریم‌ور استفاده کنید.
+
+<pre dir="ltr"><code>command -v apk || command -v opkg
+df -h /tmp /overlay</code></pre>
+
+برای نصب بدون اینترنت همهٔ [وابستگی‌ها](#dependencies) باید از قبل نصب باشند. ممکن است نسخه‌های قدیمی‌تر OpenWrt، ماژول‌های لازم یا پشتیبانی مناسب LuCI را نداشته باشند. از اجبار نصب یا نادیده گرفتن وابستگی‌ها خودداری کنید. اگر هیچ فایلی پیدا نشد، نام و پسوند بسته را بررسی کنید. پس از راه‌اندازی مجدد، فایل‌های <code>/tmp</code> پاک می‌شوند.
+
+</details>
+
+<details>
+<summary><strong>پشتیبان‌گیری، انتقال از رایانه و کنترل سلامت فایل</strong></summary>
+
+نسخهٔ سالم قبلی و یک کپی از <code>/etc/config/router_led</code> و در صورت وجود <code>/etc/router-led</code> را خارج از روتر نگه دارید. پوشهٔ دوم ممکن است اسکریپت اصلی Reset را داشته باشد. در نمونه‌های زیر، ROUTER نشانی روتر و FILE نام واقعی فایل APK یا IPK است. دستورها را روی رایانه اجرا کنید.
 
 <pre dir="ltr"><code>scp -O root@ROUTER:/etc/config/router_led ./router_led.before
-</code></pre>
+scp -O FILE root@ROUTER:/tmp/</code></pre>
 
-## دریافت و نصب یا ارتقا
+برای بررسی فایل در PowerShell از <code>Get-FileHash FILE -Algorithm SHA256</code> و در لینوکس از <code>sha256sum FILE</code> استفاده کنید. مقدار را با SHA256SUMS بستهٔ کامل همان انتشار مقایسه کنید. در صورت اختلاف نصب نکنید. گزینهٔ <code>--allow-untrusted</code> برای APK خارج از مخزن امضاشدهٔ OpenWrt است. فقط از انتشار مورد اعتماد استفاده کنید.
 
-روی رایانه، مقدار SHA-256 را با مقدار همان فایل در اطلاعات انتشار معتبر مقایسه کنید. در صورت اختلاف یا نامشخص بودن منبع، نصب را متوقف کنید. در PowerShell از دستور اول و در لینوکس از دستور دوم استفاده کنید.
+</details>
 
-<pre dir="ltr"><code>Get-FileHash .\PACKAGE.apk -Algorithm SHA256
-sha256sum PACKAGE.apk
-</code></pre>
+<details>
+<summary><strong>بررسی سرویس، حذف و بازگشت به نسخهٔ قبلی</strong></summary>
 
-فایل را از رایانه منتقل کنید. گزینهٔ <code>-O</code> برای سرورهای بدون SFTP است. اگر نرم‌افزار شما این گزینه را نمی‌شناسد، آن را حذف کنید.
+هر بسته شامل موتور و رابط است. تنظیمات پیش‌فرض فقط در نبود فایل تنظیمات ساخته می‌شوند. پس از ارتقا، اجرای سرویس، پروفایل‌ها و رفتار دکمه را بررسی کنید.
 
-<pre dir="ltr"><code>scp -O PACKAGE.apk root@ROUTER:/tmp/
-</code></pre>
-
-روی روتر دوباره مقدار را بررسی کنید. فقط پس از تطابق، دستور دوم را برای نصب یا ارتقا اجرا کنید. گزینهٔ <code>--allow-untrusted</code> بررسی اعتماد به امضای بسته را کنار می‌گذارد. آن را فقط برای فایل محلی تأییدشده‌ای به کار ببرید که کلیدش مورد اعتماد روتر نیست.
-
-<pre dir="ltr"><code>sha256sum /tmp/PACKAGE.apk
-apk add --no-network --allow-untrusted /tmp/PACKAGE.apk
-</code></pre>
-
-نصب آفلاین به همهٔ وابستگی‌های [فهرست پایین](#dependencies) نیاز دارد. اگر بسته‌ای کم است، آن را ابتدا از مخازن معتبر متناسب با فریم‌ور نصب کنید و دوباره تلاش کنید. برای دور زدن خطا، وابستگی‌ها را نادیده نگیرید.
-
-موتور و رابط در یک بسته‌اند. نصب فقط در نبود <code>/etc/config/router_led</code> از <code>/usr/share/router-led/router_led.default</code> تنظیمات اولیه می‌سازد. برای ارتقا نیازی به حذف قبلی نیست. ارتقا سرویس را دوباره راه‌اندازی می‌کند. پس از انتقال از نصب دستی به APK، مدیریت فایل‌ها با APK است.
-
-## بررسی و بازیابی
-
-<pre dir="ltr"><code>apk info -e luci-app-router-led-control
-/etc/init.d/router_led status
+<pre dir="ltr"><code>/etc/init.d/router_led status
 ubus call router-led status
-logread | grep -i router-led
-</code></pre>
+logread | grep -i router-led</code></pre>
 
-نسخهٔ فعال را از <code>version</code> بخوانید. در بخش <code>hardware</code>، مقادیر <code>safe_mode</code> و <code>write_failed</code> باید غیرفعال باشند. اگر خطایی هست، <code>errors</code> و گزارش سرویس را بررسی کنید. در LuCI به <b dir="ltr">Services → Rangin Kaman</b> بروید. اگر منو دیده نمی‌شود، خارج شوید و دوباره وارد شوید.
+اگر چراغ کار نمی‌کند، در بخش hardware وضعیت safe_mode و write_failed را بررسی کنید. برای حذف، فقط فرمان مربوط به مدیر بستهٔ خودتان را اجرا کنید.
 
-اگر پس از ارتقا تنظیمات مشکل دارند، ابتدا نسخهٔ فعلی را جداگانه ذخیره کنید. فقط پشتیبان سازگار همین روتر را از رایانه منتقل کنید.
+<pre dir="ltr"><code>apk del luci-app-router-led-control</code></pre>
+<pre dir="ltr"><code>opkg remove luci-app-router-led-control</code></pre>
 
-<pre dir="ltr"><code>scp -O ./router_led.before root@ROUTER:/tmp/router_led
-</code></pre>
+قبل از حذف پشتیبان بگیرید. تنظیمات برای نصب دوباره نگه داشته می‌شوند. برای بازگشت، بستهٔ سالم و سازگار قبلی را نصب کنید و اگر لازم شد تنظیمات همان نسخه را طبق [روش بازیابی](#restore) برگردانید. بعد از تعویض فریم‌ور، بستهٔ مناسب مدیر جدید را نصب کنید. پسوند فایل را عوض نکنید.
 
-روی روتر پس از انتقال موفق، تنظیمات را برگردانید و بررسی‌های بالا را تکرار کنید.
-
-<pre dir="ltr"><code>test -s /tmp/router_led &amp;&amp;
-uci -c /tmp show router_led &gt;/dev/null &amp;&amp;
-cp /tmp/router_led /etc/config/router_led &amp;&amp;
-/etc/init.d/router_led restart
-</code></pre>
-
-اگر خود بسته مشکل دارد، پس از تهیهٔ پشتیبان آن را حذف کنید و مراحل نصب را با بستهٔ سالم و سازگار قبلی تکرار کنید. تنظیمات قدیمی را در صورت نیاز برگردانید. فایل‌های موقت با راه‌اندازی مجدد از بین می‌روند.
-
-## حذف
-
-<pre dir="ltr"><code>apk del luci-app-router-led-control
-</code></pre>
-
-حذف سرویس را متوقف می‌کند تا LED آزاد شود و در صورت فعال بودن میان‌بر، برای بازگرداندن اسکریپت اصلی Reset تلاش می‌کند. فایل تنظیمات و پوشهٔ <code>/etc/router-led</code> برای نصب بعدی باقی می‌مانند. پیش از پاک‌سازی دستی، بازگشت اسکریپت اصلی را بررسی کنید. فقط برای نصب مستقیمِ بدون مالکیت APK، از پوشهٔ همان سورس <code>sh uninstall.sh</code> را اجرا کنید.
-
+</details>
 </div>
 
 <a id="english"></a>
 
-# Installing Rangin Kaman
+## English
 
-**The package for this release is not available yet.** Once published, download the APK from [project releases](https://github.com/SARF404/Rangin-Kaman/releases). The source ZIP alone does not contain the installer.
+**Availability** — No public installer has been released yet. APK installation has been checked on Google WiFi (Gale). The experimental IPK still needs a real installation test on OpenWrt 24.10.
 
-## Check the router and back up settings
+### Offline installation or upgrade
 
-Installation has been checked on Google WiFi (Gale) running OpenWrt with APK and LuCI. Browser and VPN checks remain incomplete. The `noarch` label does not guarantee support for another router’s LED hardware. Stop if your firmware uses `opkg`.
+1. After publication, download the matching package from **Releases → Assets**. Back up settings before upgrading. Leave the existing installation in place.
+2. Verify the checksum, then copy the original file to `/tmp` on the router using SCP or WinSCP. Keep exactly one file matching the command there.
+3. Connect over SSH and run **one** line on the router.
 
-Replace `ROUTER` with the router address and `PACKAGE.apk` with the exact filename throughout. Connect from your computer, check free space and identify any existing installation. Disable competing controls for the same LED.
+**OpenWrt 25.12 and newer using apk · APK**
 
 ```sh
-ssh root@ROUTER
-ubus call system board
-command -v apk
-df -h /tmp /overlay
-apk info -e luci-app-router-led-control
+apk add --no-network --allow-untrusted /tmp/luci-app-router-led-control-*.apk
 ```
 
-The last command may return nothing on first install. Before upgrading, keep the previous working APK on your computer. If the configuration exists, run this in a fresh directory **on your computer**. Back up `/etc/router-led` separately if present. It may contain the original Reset button script.
+**OpenWrt 24.10 and compatible older builds using opkg · IPK**
+
+```sh
+opkg install /tmp/luci-app-router-led-control_*.ipk
+```
+
+Open **Services → Rangin Kaman** in LuCI. Sign out and back in if the menu is missing.
+
+### Online installation or upgrade
+
+After publication, open **INSTALL-ONLINE.txt** from the trusted release. Copy just the line for your package manager into the router’s SSH session. It downloads that exact package over HTTPS, verifies its SHA-256 digest and installs only on a match. No manual transfer is needed.
+
+The router needs GitHub access, curl, trusted CA certificates and sha256sum. Missing dependencies require matching repositories and updated package lists. Use the offline instructions if downloads fail.
+
+<details>
+<summary>Package selection, backup and troubleshooting</summary>
+
+On custom firmware or snapshots, check `command -v apk || command -v opkg`. If both exist, follow the firmware’s native manager. Older builds may lack required LuCI or ucode support. Check free space with `df -h /tmp /overlay`. Temporary files disappear after a reboot. Never force missing dependencies or rename an APK to IPK.
+
+Keep a working package, `/etc/config/router_led` and any `/etc/router-led` directory off the router. The latter may hold the original Reset script. Replace ROUTER and FILE with the router address and package filename. Run on the computer.
 
 ```sh
 scp -O root@ROUTER:/etc/config/router_led ./router_led.before
+scp -O FILE root@ROUTER:/tmp/
 ```
 
-<a id="dependencies"></a>
+Compare `Get-FileHash FILE -Algorithm SHA256` in PowerShell or `sha256sum FILE` on Linux with SHA256SUMS from the trusted bundle. Stop on mismatch. The APK is outside OpenWrt’s signed feed, hence `--allow-untrusted`.
 
-## Dependencies · وابستگی‌ها
-
-- `curl`, `libc`, `luci-base`, `rpcd`, `ucode`
-- `ucode-mod-fs`, `ucode-mod-log`, `ucode-mod-math`, `ucode-mod-ubus`, `ucode-mod-uci`, `ucode-mod-uloop`
-
-Offline installation requires all of these packages. Install missing dependencies from trusted repositories matching your firmware before retrying.
-
-## Verify, install or upgrade
-
-On your computer, use PowerShell or Linux to compare the SHA-256 digest with the trusted release checksum for the exact filename. Stop if the source is uncertain or the digest differs.
-
-```powershell
-Get-FileHash .\PACKAGE.apk -Algorithm SHA256
-```
+Both packages contain the service and LuCI. Defaults are created only if configuration is missing. Check profiles, button behavior and service health after upgrading. Inspect `hardware.safe_mode` and `hardware.write_failed` if lighting fails.
 
 ```sh
-sha256sum PACKAGE.apk
-```
-
-Transfer the verified APK from your computer. The `-O` flag supports routers without SFTP. Omit it if your client does not recognize it.
-
-```sh
-scp -O PACKAGE.apk root@ROUTER:/tmp/
-```
-
-On the router, compare the digest again. Run the second command only after a match. Use `--allow-untrusted` only for a verified local file whose signing key the router does not trust. It bypasses the signature trust check.
-
-```sh
-sha256sum /tmp/PACKAGE.apk
-apk add --no-network --allow-untrusted /tmp/PACKAGE.apk
-```
-
-One package installs both the service and LuCI. It creates `/etc/config/router_led` from `/usr/share/router-led/router_led.default` only if missing. Upgrade in place without uninstalling. The upgrade restarts the service. After migrating from a manual installation, use APK to manage the shared files.
-
-## Verify operation and recover
-
-```sh
-apk info -e luci-app-router-led-control
 /etc/init.d/router_led status
 ubus call router-led status
 logread | grep -i router-led
 ```
 
-Check the running `version`. Under `hardware`, expect `safe_mode` and `write_failed` to be false. Inspect `errors` and the service log if either is true. Open **Services → Rangin Kaman** in LuCI. Sign out and back in if the menu is missing.
+To remove the app, back up first and run only the command for your platform. Settings are retained for reinstallation.
 
-For configuration issues, save the current settings separately first. From your computer, upload a compatible backup from this router.
+```sh
+apk del luci-app-router-led-control
+```
+
+```sh
+opkg remove luci-app-router-led-control
+```
+
+To roll back, remove the app, install the previous compatible package and restore its matching settings if needed. After a firmware change, select the package for the new manager.
+
+</details>
+
+<a id="dependencies"></a>
+
+### Dependencies · وابستگی‌های نصب آفلاین
+
+`curl`, `libc`, `luci-base`, `rpcd`, `ucode`, `ucode-mod-fs`, `ucode-mod-log`, `ucode-mod-math`, `ucode-mod-ubus`, `ucode-mod-uci`, `ucode-mod-uloop`
+
+<a id="restore"></a>
+
+<details>
+<summary>بازیابی تنظیمات · Restore settings</summary>
+
+ابتدا تنظیمات فعلی را جداگانه ذخیره کنید. پشتیبان سازگار همین روتر را از رایانه بفرستید. پس از موفقیت انتقال، دستورهای دوم را روی روتر اجرا کنید.
+
+Save current settings separately. Upload a compatible backup from this device using your computer. Only after a successful transfer, run the second block on the router.
 
 ```sh
 scp -O ./router_led.before root@ROUTER:/tmp/router_led
 ```
-
-After a successful transfer, restore on the router and repeat the checks above.
 
 ```sh
 test -s /tmp/router_led &&
@@ -169,12 +168,4 @@ cp /tmp/router_led /etc/config/router_led &&
 /etc/init.d/router_led restart
 ```
 
-If the package itself fails, back up settings, remove it as below and repeat installation with the previous verified, compatible APK. Restore its matching configuration if needed. Files in `/tmp` disappear on reboot.
-
-## Remove
-
-```sh
-apk del luci-app-router-led-control
-```
-
-Removal stops the service to release the LED and attempts to restore the original Reset script if the shortcut wrapper is active. It retains `/etc/config/router_led` and `/etc/router-led` for reinstallation. Verify the original Reset script is back before manually clearing retained files. Only for a direct installation unmanaged by APK, run `sh uninstall.sh` from its source directory.
+</details>
