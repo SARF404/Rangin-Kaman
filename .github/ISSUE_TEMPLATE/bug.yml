@@ -1,0 +1,52 @@
+name: گزارش خطا | Bug report
+description: رفتار غیرمنتظره را شرح دهید. Describe unexpected behavior.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        به فارسی یا انگلیسی بنویسید. این گزارش عمومی است. اطلاعات شبکه، رمزها و کلیدها را حذف کنید. برای آسیب‌پذیری‌ها [راهنمای امنیت](https://github.com/SARF404/Rangin-Kaman/security/policy) را بخوانید.
+
+        Write in Persian or English. This report is public. Remove network details, passwords and keys. For vulnerabilities, see the [security policy](https://github.com/SARF404/Rangin-Kaman/security/policy).
+  - type: input
+    id: area
+    attributes:
+      label: بخش درگیر | Affected area
+      placeholder: میان‌برهای دکمه | Button shortcuts
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: محیط مشاهده | Environment
+      description: |
+        مدل روتر و نسخهٔ OpenWrt را در صورت اطلاع بنویسید. برای LuCI، مرورگر، نوع دستگاه و زبان رابط را اضافه کنید. اگر مشکل در مستندات است عنوان بخش را بنویسید.
+
+        Give the router model and OpenWrt release if known. For LuCI, add browser, device type and interface language. For documentation, give the section heading.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: مراحل مشاهده | Steps to reproduce
+      description: |
+        وضعیت اولیه و کارهایی را که انجام دادید به ترتیب بنویسید. نیازی به تکرار کار خطرناک نیست.
+
+        Describe the starting state and actions in order. Skip repeating any risky action.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: انتظار داشتید چه اتفاقی بیفتد؟ | What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: چه اتفاقی افتاد؟ | What happened?
+      description: |
+        اگر می‌دانید، تعداد دفعات رخ دادن مشکل را هم بنویسید. فقط تصاویر یا پیام‌های خطای پاک‌سازی‌شده را پیوست کنید.
+
+        Include how often this happened if known. Attach only redacted screenshots or error messages.
+    validations:
+      required: true

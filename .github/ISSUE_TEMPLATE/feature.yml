@@ -1,0 +1,50 @@
+name: پیشنهاد قابلیت | Feature request
+description: تغییر دلخواه و کاربرد آن را توضیح دهید. Describe a change and how you would use it.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        به فارسی یا انگلیسی بنویسید. برای هر پیشنهاد یک فرم بفرستید. این صفحه عمومی است. از مثال ساختگی و بدون اطلاعات خصوصی استفاده کنید.
+
+        Write in Persian or English. Submit one idea per form. This page is public. Use fictional examples without personal data.
+  - type: input
+    id: area
+    attributes:
+      label: بخش مرتبط | Relevant area
+      placeholder: حالت دستی | Manual mode
+  - type: textarea
+    id: need
+    attributes:
+      label: چه نیازی دارید؟ | What are you trying to do?
+      description: |
+        بگویید چه زمانی با این نیاز روبه‌رو می‌شوید و روش فعلی چه مشکلی دارد.
+
+        Describe when this comes up and what makes the current approach difficult.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: تغییر پیشنهادی | Proposed change
+      description: |
+        با یک مثال توضیح دهید کاربر چه کاری انجام می‌دهد و چه نتیجه‌ای می‌بیند.
+
+        Give an example of what the user would do and what they would see.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: معیار موفقیت | How would you check the result?
+      description: |
+        چه نتیجه‌ای نشان می‌دهد نیازتان برطرف شده است؟ کدام رفتار فعلی باید حفظ شود؟
+
+        What outcome would meet your need? Which existing behavior should stay the same?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: راه‌های دیگر | Alternatives
+      description: |
+        اگر راه دیگری را امتحان کرده‌اید، نتیجه را بنویسید.
+
+        If you tried another approach, describe how it worked for you.
