@@ -1,0 +1,38 @@
+name: Documentation and offline checks | بررسی مستندات و آزمون آفلاین
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Guides and links | راهنماها و پیوندها
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          for name in 'README INSTALL USER-GUIDE SECURITY CONTRIBUTING CHANGELOG RELEASE-NOTES'.split():
+              page = pathlib.Path(name + '.md')
+              text = page.read_text(encoding='utf8')
+              assert re.search('[آ-ی]', text) and 'English' in text, page
+              for link in re.findall(r'(?:\]\(|(?:src|href)=")([^)"\s]+)', text):
+                  path = link.split('#')[0]
+                  if path and '://' not in path:
+                      assert pathlib.Path(path).is_file(), (page, link)
+          PY
+      - name: Issue forms | فرم‌های گزارش
+        run: |
+          ruby -ryaml -e '
+            %w[bug feature].each do |name|
+              form = YAML.safe_load_file(".github/ISSUE_TEMPLATE/#{name}.yml")
+              fields = form.fetch("body").reject { |i| i["type"] == "markdown" }
+              ids = fields.map { |i| i.fetch("id") }
+              abort name if ids.empty? || ids != ids.uniq
+              fields.each { |i| i.fetch("attributes").fetch("label") }
+            end'
+      - name: Offline tests when source is present | آزمون آفلاین پس از افزودن سورس
+        if: hashFiles('package/build-apk.py') != ''
+        run: python3 package/build-apk.py --all
