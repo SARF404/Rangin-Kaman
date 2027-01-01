@@ -10,6 +10,8 @@ Google WiFi (Gale) · OpenWrt · LuCI
 
 [فارسی](#fa)　|　[English](#english)
 
+[راهنمای کاربری · User guide](USER-GUIDE.md)　·　[نصب و ارتقا · Install & upgrade](INSTALL.md)　·　[تغییرات · Changelog](CHANGELOG.md)
+
 <a href="1.jpg"><img src="1.jpg" width="100%" alt="خانهٔ رنگین‌کمان با پیش‌نمایش نور روتر، کنترل سریع و منابع سیستم · Rangin Kaman Home with live LED preview, quick controls and system resources"></a>
 
 **نمای کلی خانه در حالت تیره** · **Home dashboard in dark mode**
@@ -130,7 +132,11 @@ Google WiFi (Gale) · OpenWrt · LuCI
 
 ## وضعیت پروژه
 
-پایش پایداری روی Google WiFi (Gale) ادامه دارد. ارزیابی پایشگر VPN و آزمون مرورگر واقعی هنوز کامل نشده‌اند. امکانات وابسته به سخت‌افزار و سرویس‌ها ممکن است روی دستگاه‌های دیگر متفاوت باشند. فعلاً این مخزن شامل معرفی و مجوز پروژه است.
+پایش پایداری روی Google WiFi (Gale) ادامه دارد. ارزیابی پایشگر VPN و آزمون مرورگر واقعی هنوز کامل نشده‌اند. امکانات وابسته به سخت‌افزار و سرویس‌ها ممکن است روی دستگاه‌های دیگر متفاوت باشند. فعلاً مستندات پروژه در دسترس‌اند. سورس برنامه و فایل نصب هنوز منتشر نشده‌اند.
+
+[پیش‌نویس انتشار](RELEASE-NOTES.md) · [راهنمای مشارکت](CONTRIBUTING.md) · [گزارش محرمانهٔ مشکل امنیتی](SECURITY.md)
+
+**بررسی خودکار** — با تغییر فایل‌ها، پیوندهای داخلی مستندات و ساختار فرم‌ها بررسی می‌شوند. پس از اضافه شدن کد، آزمون آفلاین نیز اجرا خواهد شد. آزمون روی روتر جداگانه انجام می‌شود.
 
 برای گزارش مشکل، مدل روتر، نسخهٔ OpenWrt، نام بخش، مراحل تکرار و نتیجهٔ مورد انتظار و واقعی را بنویسید. اطلاعات خصوصی شبکه را از تصاویر و گزارش‌ها حذف کنید.
 
@@ -225,7 +231,11 @@ Once shortcuts are enabled, the physical button’s usual short-press reboot giv
 
 ## Project status
 
-Stability monitoring is underway on Google WiFi (Gale). VPN monitoring and real-browser validation are still pending. Hardware and service availability affect which features work on other routers. This repository currently contains the project overview and license.
+Stability monitoring is underway on Google WiFi (Gale). VPN monitoring and real-browser validation are still pending. Hardware and service availability affect which features work on other routers. Documentation is available now. Application source and installation packages are pending.
+
+[Release draft](RELEASE-NOTES.md#english) · [Contributing](CONTRIBUTING.md#english) · [Private security reports](SECURITY.md#english)
+
+**Automated checks** validate local documentation links and issue form structure on changes. Offline application checks run once the source is included. Router testing is separate.
 
 When reporting a problem, include the router model, OpenWrt version, affected section, steps to reproduce, expected behavior and actual result. Remove private network details from screenshots and logs.
 
