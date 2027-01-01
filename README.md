@@ -10,6 +10,10 @@ Google WiFi (Gale) · OpenWrt · LuCI
 
 [فارسی](#fa)　|　[English](#english)
 
+<a href="1.jpg"><img src="1.jpg" width="100%" alt="خانهٔ رنگین‌کمان با پیش‌نمایش نور روتر، کنترل سریع و منابع سیستم · Rangin Kaman Home with live LED preview, quick controls and system resources"></a>
+
+**نمای کلی خانه در حالت تیره** · **Home dashboard in dark mode**
+
 </div>
 
 <a id="fa"></a>
